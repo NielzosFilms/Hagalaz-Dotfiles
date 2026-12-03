@@ -34,3 +34,6 @@ require("default.hypr.toggles")
 hl.env("XCURSOR_THEME", "Skyrim")
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")
+
+-- Always float KeePassXC and hide it from screen sharing (native Wayland app id and XWayland class).
+o.window("^(org\\.keepassxc\\.KeePassXC|[kK]ee[pP]ass[xX][cC])$", { no_screen_share = true, tag = "+floating-window" })

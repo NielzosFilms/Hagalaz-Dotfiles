@@ -29,3 +29,27 @@ nmap [d <Action>(GotoPreviousError)
 nmap <S-h> <Action>(PreviousTab)
 nmap <S-l> <Action>(NextTab)
 nmap <leader>bd <Action>(CloseContent)
+
+" ---- Mouse & selection: behave like a normal editor ----
+set selectmode=mouse,key       " mouse/shift selections act like regular IDE selections (typing replaces)
+set keymodel=startsel,stopsel  " Shift+arrows select, plain arrows cancel the selection
+set idearefactormode=keep      " stay in your current mode after a refactor/rename
+
+" ---- Give these shortcuts to IntelliJ everywhere ----
+sethandler <C-a> a:ide   " select all
+sethandler <C-c> a:ide   " copy
+sethandler <C-x> a:ide   " cut
+sethandler <C-v> a:ide   " paste (Vim visual block becomes unavailable for now)
+sethandler <C-z> a:ide   " undo
+sethandler <C-s> a:ide   " save
+sethandler <C-f> a:ide   " find
+sethandler <C-w> a:ide   " expand selection
+sethandler <C-y> a:ide   " delete line
+sethandler <C-e> a:ide   " recent files
+sethandler <C-o> a:ide   " override methods
+sethandler <C-/> a:ide   " comment line
+
+" ---- Vim in normal/visual mode, IntelliJ while typing ----
+sethandler <C-d> n-v:vim i:ide   " half page down / duplicate line
+sethandler <C-u> n-v:vim i:ide   " half page up
+sethandler <C-r> n-v:vim i:ide   " redo / replace

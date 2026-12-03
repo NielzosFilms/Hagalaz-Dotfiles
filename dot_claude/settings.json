@@ -1,9 +1,18 @@
 {
-  "tui": "fullscreen",
-  "theme": "custom:hagalaz",
-  "switchModelsOnFlag": false,
+  "cleanupPeriodDays": 7,
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true
   },
-  "cleanupPeriodDays": 7
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "pluginConfigs": {},
+  "tui": "fullscreen",
+  "theme": "custom:hagalaz",
+  "switchModelsOnFlag": false
 }
